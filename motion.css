@@ -47,9 +47,9 @@ main { overflow: clip; }
 .is-loading.collect .hero-card { opacity: 0; }
 .is-loading.collect .hero-card.is-stacked { opacity: 1; }
 .is-ready .card-drift { animation: none; }
-.intro i { transition-duration: .26s; }
-.intro-words { transition-duration: .2s; }
-.intro.depart { transition-duration: .42s; }
+.intro i { transition-duration: .42s; }
+.intro-words { transition-duration: .32s; }
+.intro.depart { transition-duration: .6s; }
 
 /* Four independent photo crops; the person is never replaced with a cutout. */
 .situation-first { left: 2.0833%; }

@@ -155,21 +155,24 @@
     driftNodes.forEach(node => {node.style.transform = 'none';});
     if (!reducedMotion.matches) {
       intro.classList.add('show-words');
-      await Promise.race([
-        Promise.all($$('.hero-card img').map(img => img.decode().catch(() => {}))),
-        wait(450)
+      await Promise.all([
+        wait(900),
+        Promise.race([
+          Promise.all($$('.hero-card img').map(img => img.decode().catch(() => {}))),
+          wait(450)
+        ])
       ]);
       intro.classList.add('open-gap');
-      await wait(180);
+      await wait(450);
       body.classList.add('collect');
       for (const card of heroCards) {
         card.classList.add('is-stacked');
-        await wait(85);
+        await wait(110);
       }
-      await wait(140);
+      await wait(650);
       intro.classList.add('depart');
       body.classList.remove('is-loading', 'collect');
-      await wait(250);
+      await wait(600);
     } else {
       intro.classList.add('depart');
       body.classList.remove('is-loading', 'collect');
