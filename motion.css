@@ -94,7 +94,7 @@ main { overflow: clip; }
   padding-top: calc(261.66 * var(--unit));
   padding-bottom: 0;
 }
-.cursor-gallery { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.cursor-gallery { position: absolute; inset: 0 0 auto; height: 100%; overflow: clip; z-index: 6; pointer-events: none; }
 .cursor-photo {
   position: absolute;
   width: clamp(92px, 9.167vw, 132px);
@@ -268,7 +268,7 @@ main { overflow: clip; }
 /* The reference is a separate, two-phone composition. Clip every animation here. */
 .collections { height: max(500px, 62.9vw); min-height: 0; overflow: clip; contain: paint; }
 .collections-copy { display: contents; }
-.phone { border: 2px dashed #929292; width: 18%; }
+.phone { border: 2px dashed #929292; width: 18%; aspect-ratio: 260 / 564; }
 .phone-left { left: 2.35%; top: 4.5%; }
 .phone-right { right: 2.35%; top: 31.3%; }
 .collections h2 { left: 21.65%; top: 34.2%; font-size: 5.063vw; }
@@ -390,7 +390,7 @@ main { overflow: clip; }
   .care-text h3 { font-size: clamp(22px, 7vw, 30px); }
   .care-text p { max-width: 100%; font-size: 17px; line-height: 1.3; margin-top: 12px; }
   .care-row:last-child h3 { max-width: none; }
-  .collections { --mobile-phone-width: min(56vw,280px,32svh); --mobile-phone-height: calc(var(--mobile-phone-width) * 2.174); height: max(860px,112svh); }
+  .collections { --mobile-phone-width: min(56vw,280px,32svh); --mobile-phone-height: calc(var(--mobile-phone-width) * 564 / 260); height: max(860px,112svh); }
   .collections .phone { width: var(--mobile-phone-width); border-radius: 28px; }
   .phone-left { left: 10%; right: auto; top: calc(var(--mobile-phone-height) * -.42); }
   .phone-right { left: auto; right: 9%; top: calc(100% - var(--mobile-phone-height) * .58); }

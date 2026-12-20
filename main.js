@@ -8,7 +8,7 @@
   $('.hero').prepend(intro);
   const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
   const warmedImages = [];
-  function warmImagesNear(selector, sources) {
+  function warmImagesNear(selector, sources, {rootMargin = '600px 0px', priority = 'low', decode = false} = {}) {
     const element = $(selector);
     const preload = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
@@ -16,12 +16,13 @@
       sources.forEach(source => {
         const image = new Image();
         image.decoding = 'async';
-        image.fetchPriority = 'low';
+        image.fetchPriority = priority;
         image.src = '' + source;
         warmedImages.push(image);
+        if (decode) image.decode().catch(() => {});
       });
       preload.disconnect();
-    }, {rootMargin: '600px 0px'});
+    }, {rootMargin});
     preload.observe(element);
   }
   let introRunning = false;
@@ -231,9 +232,22 @@
   let cursorIndex = 0;
   let lastPointer = null;
   let lastPhotoTime = -Infinity;
+  const cursorStrip = $('.marquee', about);
+  function clearCursorPhotos() {
+    cursorPhotos.forEach(photo => {
+      delete photo.dataset.frame;
+      photo.getAnimations().forEach(animation => animation.cancel());
+    });
+    lastPointer = null;
+  }
+  cursorStrip.addEventListener('pointerenter', clearCursorPhotos);
+  cursorStrip.addEventListener('pointerdown', clearCursorPhotos);
   function showCursorPhoto(clientX, clientY) {
     if (reducedMotion.matches || performance.now() - lastPhotoTime < 450) return false;
-    const rect = about.getBoundingClientRect();
+    // Keep the entire cursor trail above the moving strip, including fading photos.
+    cursorGallery.style.height = cursorStrip.offsetTop + 'px';
+    const rect = cursorGallery.getBoundingClientRect();
+    if (clientY < rect.top || clientY >= rect.bottom) return false;
     const photo = cursorPhotos[cursorIndex % cursorPhotos.length];
     const source = '' + wordImages[cursorIndex % wordImages.length];
     photo.getAnimations().forEach(animation => animation.cancel());
@@ -409,6 +423,9 @@
   const care = $('.care');
   const careRows = $$('.care-row');
   const collections = $('.collections');
+  warmImagesNear('.collections', ['collection-phone-87.webp', 'collection-phone-86.webp'], {
+    rootMargin: '1800px 0px', priority: 'auto', decode: true
+  });
   const processSteps = $$('.process-step');
   const stepParallaxAmounts = [-18, 14, -16];
   const darkSections = $$('.stage[data-theme="dark"]:not(.signup)');
