@@ -235,23 +235,32 @@
     if (reducedMotion.matches || performance.now() - lastPhotoTime < 450) return false;
     const rect = about.getBoundingClientRect();
     const photo = cursorPhotos[cursorIndex % cursorPhotos.length];
-    const source = cursorSources[cursorIndex % cursorSources.length];
+    const source = '' + wordImages[cursorIndex % wordImages.length];
     photo.getAnimations().forEach(animation => animation.cancel());
-    photo.src = source.src;
+    photo.loading = 'eager';
+    photo.src = source;
     const halfWidth = photo.offsetWidth / 2;
-    const halfHeight = halfWidth * (source.naturalHeight / source.naturalWidth || 1.34);
+    const halfHeight = halfWidth * (photo.naturalWidth ? photo.naturalHeight / photo.naturalWidth : 1.34);
     const x = Math.max(halfWidth + 12, Math.min(rect.width - halfWidth - 12, clientX - rect.left));
     const y = Math.max(halfHeight + 12, Math.min(rect.height - halfHeight - 12, clientY - rect.top));
     photo.style.left = x + 'px';
     photo.style.top = y + 'px';
     photo.style.zIndex = String(++cursorIndex);
+    const frame = String(cursorIndex);
+    photo.dataset.frame = frame;
     photo.style.setProperty('--cursor-angle', (Math.random() * 24 - 12) + 'deg');
-    photo.animate([
-      {opacity: 0},
-      {opacity: 1, offset: .08},
-      {opacity: 1, offset: .48},
-      {opacity: 0}
-    ], {duration: 1350, easing: 'linear'});
+    function revealPhoto() {
+      // A late download must not replay a pooled photo after it has been reused.
+      if (photo.dataset.frame !== frame) return;
+      photo.animate([
+        {opacity: 0},
+        {opacity: 1, offset: .08},
+        {opacity: 1, offset: .48},
+        {opacity: 0}
+      ], {duration: 1350, easing: 'linear'});
+    }
+    if (photo.complete && photo.naturalWidth) revealPhoto();
+    else photo.decode().then(revealPhoto).catch(() => {});
     lastPhotoTime = performance.now();
     return true;
   }
