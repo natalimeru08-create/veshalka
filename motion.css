@@ -222,7 +222,8 @@ main { overflow: clip; }
   box-shadow: none;
   will-change: transform, opacity;
 }
-.clean-photo { background-image: url('07e6820d367881f1.png'); }
+.clean-photo { background-image: none; }
+.care.is-near .clean-photo { background-image: url('07e6820d367881f1.webp'); }
 .clean-photo > img { left: -10.78%; top: -20.35%; width: 136.2%; height: 140.7%; object-fit: fill; mask-image: none; }
 .care-text {
   position: absolute;
@@ -455,3 +456,28 @@ main { overflow: clip; }
   .collection-arrow { translate: none; rotate: none; }
 }
 @media (prefers-reduced-motion:reduce) and (max-width:700px) { .care-row { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* Form consent and a mobile footer with its own full-width illustration row. */
+.form-permissions { display: grid; gap: 14px; padding-top: 8px; font-size: 15px; line-height: 1.45; }
+.consent-check { display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: start; gap: 12px; cursor: pointer; }
+#signup-form .consent-check input { appearance: auto; width: 20px; height: 20px; margin: 1px 0 0; padding: 0; accent-color: var(--purple); }
+.form-permissions a { text-decoration: underline; text-underline-offset: 3px; }
+.privacy-link { justify-self: start; color: #c6c6c6; }
+.signup-button:disabled { opacity: .5; cursor: default; }
+@media (max-width:700px) {
+  .signup.stage { min-height: 0; height: auto; padding: 52px 6% 25px; display: grid; grid-template-columns: minmax(0,1fr); gap: 32px; overflow: clip; }
+  .signup-main { min-width: 0; }
+  .signup h2 { font-size: clamp(42px,13vw,68px); line-height: 1.03; margin-bottom: 30px; }
+  #signup-form { max-width: none; gap: 14px; }
+  #signup-form > input { min-width: 0; height: 60px; }
+  .signup .signup-button { width: 100%; height: 58px; margin-top: 8px; }
+  .form-status:empty { display: none; }
+  .form-permissions { font-size: 14px; }
+  .footer-nav { width: 100%; margin: 0; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px 20px; font-size: 16px; text-align: left; justify-self: stretch; }
+  .footer-nav a { min-height: 32px; display: flex; align-items: center; }
+  .signup .footer-hanger { position: relative; inset: auto; width: 112%; margin: 0 -6%; opacity: 1; }
+  .signup .footer-hanger img { width: 100%; height: auto; max-width: 100%; transform: none; }
+  .footer-bottom { margin: 0; padding-top: 8px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 15px; font-size: 12px; line-height: 1.4; }
+  .footer-bottom a[href="privacy.html"] { grid-column: 1 / -1; grid-row: 1; margin: 0; }
+  .footer-bottom a[href="#home"] { margin: 0; }
+}

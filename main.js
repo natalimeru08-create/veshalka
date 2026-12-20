@@ -7,6 +7,23 @@
   const intro = $('.intro');
   $('.hero').prepend(intro);
   const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+  const warmedImages = [];
+  function warmImagesNear(selector, sources) {
+    const element = $(selector);
+    const preload = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      element.classList.add('is-near');
+      sources.forEach(source => {
+        const image = new Image();
+        image.decoding = 'async';
+        image.fetchPriority = 'low';
+        image.src = '' + source;
+        warmedImages.push(image);
+      });
+      preload.disconnect();
+    }, {rootMargin: '600px 0px'});
+    preload.observe(element);
+  }
   let introRunning = false;
   let entranceFinished = false;
   const heroCards = $$('.hero-card');
@@ -137,13 +154,11 @@
     });
     driftNodes.forEach(node => {node.style.transform = 'none';});
     if (!reducedMotion.matches) {
-      await Promise.race([
-        Promise.all([document.fonts.ready, ...$$('.hero-card img').map(img => img.decode().catch(() => {}))]),
-        wait(1800)
-      ]);
-      await wait(80);
       intro.classList.add('show-words');
-      await wait(230);
+      await Promise.race([
+        Promise.all($$('.hero-card img').map(img => img.decode().catch(() => {}))),
+        wait(450)
+      ]);
       intro.classList.add('open-gap');
       await wait(180);
       body.classList.add('collect');
@@ -196,18 +211,16 @@
   const about = $('.about');
   const cursorGallery = $('.cursor-gallery');
   const wordImages = [
-    '532abc88de40efa9.png', 'f06ab786e43d8f2e.png', '468da59a60085179.png',
-    'cursor-style-15.png', 'cursor-style-16.png', 'cursor-style-17.png', 'cursor-style-18.png'
+    '532abc88de40efa9.webp', 'f06ab786e43d8f2e.webp', '468da59a60085179.webp',
+    'cursor-style-15.webp', 'cursor-style-16.webp', 'cursor-style-17.webp', 'cursor-style-18.webp'
   ];
-  const cursorSources = wordImages.map(source => {
-    const image = new Image();
-    image.src = '' + source;
-    return image;
-  });
+  warmImagesNear('.about', wordImages);
   const cursorPhotos = Array.from({length: 3}, () => {
     const photo = document.createElement('img');
     photo.className = 'cursor-photo';
     photo.alt = '';
+    photo.loading = 'lazy';
+    photo.decoding = 'async';
     photo.src = '' + wordImages[0];
     cursorGallery.append(photo);
     return photo;
@@ -259,7 +272,8 @@
 
   const outfit = $('.outfit');
   const outfitParts = $$('.outfit-part');
-  const outfitSources = ['7e907e30a0df2837.png', 'outfit-jacket.png', 'outfit-layered.png'];
+  const outfitSources = ['7e907e30a0df2837.webp', 'outfit-jacket.webp', 'outfit-layered.webp'];
+  warmImagesNear('.situation', outfitSources);
   const baseAngles = [0, -8.75, .08, .47];
   let lookIndex = 0;
   let outfitVisible = false;
@@ -292,7 +306,7 @@
   const marqueeTrack = $('.marquee-track');
   const marqueePattern = $('.marquee-group', marqueeTrack).cloneNode(true);
   let runwayImages = [];
-  const runwaySources = ['1747e04bff24451f.png','65ca54553437b610.png','8beb00d85b1a35db.png'];
+  const runwaySources = ['1747e04bff24451f.webp','65ca54553437b610.webp','8beb00d85b1a35db.webp'];
   let runwayFrame = 0;
   let runwayVisible = false;
   let marqueeWidth = 0;
@@ -332,8 +346,9 @@
 
   const faqPreview = $('.faq-preview');
   const faqItems = $$('.faq-item');
-  const faqImages = Array.from({length: 6}, (_, index) => `faq-style-0${index + 1}.jpg`);
-  const faqPreloads = faqImages.map(source => {const image = new Image(); image.src = '' + source; return image;});
+  const faqImages = Array.from({length: 6}, (_, index) => `faq-style-0${index + 1}.webp`);
+  warmImagesNear('.faq', faqImages);
+  warmImagesNear('.care', $$('.care-photo img').map(image => image.getAttribute('src').split('/').pop()));
   function showFaqImage(item, index) {
     $('img', faqPreview).src = '' + faqImages[index];
     faqPreview.style.top = (item.getBoundingClientRect().top - $('.faq').getBoundingClientRect().top - 8) + 'px';
@@ -485,6 +500,7 @@
   reducedMotion.addEventListener('change', requestRender);
   requestRender();
 
+  $('#signup-form button[type="submit"]').disabled = false;
   $('#signup-form').addEventListener('submit', event => {
     event.preventDefault();
     if (!event.currentTarget.reportValidity()) return;
