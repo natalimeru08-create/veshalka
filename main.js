@@ -529,12 +529,5 @@
   reducedMotion.addEventListener('change', requestRender);
   requestRender();
 
-  $('#signup-form button[type="submit"]').disabled = false;
-  $('#signup-form').addEventListener('submit', event => {
-    event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
-    $('.form-status').textContent = 'Спасибо! Заявка отправлена.';
-    event.currentTarget.reset();
-  });
   playIntro();
 })();

@@ -10,7 +10,8 @@
   <title>Вешалка — носи больше, покупай меньше</title>
   <link rel="stylesheet" href="styles.css?v=20261221-fast">
   <link rel="stylesheet" href="motion.css?v=20261221-phones">
-  <script src="main.js?v=20261221-signup" defer></script>
+  <script src="main.js?v=20261221-mail" defer></script>
+  <script src="signup.js?v=20261221-mail" defer></script>
 </head>
 <body>
   <div class="intro" aria-hidden="true">
@@ -157,7 +158,7 @@
     </section>
 
     <footer class="signup stage dark" id="signup" data-theme="dark">
-      <div class="signup-main"><h2>Записаться<br>на бета-версию</h2><form id="signup-form"><label class="sr-only" for="name">ФИО</label><input class="ym-disable-keys" id="name" name="name" autocomplete="name" placeholder="ФИО" required minlength="2"><label class="sr-only" for="email">Почта</label><input class="ym-disable-keys" type="email" id="email" name="email" autocomplete="email" placeholder="Почта" required><div class="form-permissions"><label class="consent-check" for="personal-consent"><input type="checkbox" id="personal-consent" name="personal-consent" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a></span></label><a class="privacy-link" href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности ↗</a></div><button class="button signup-button" type="submit" disabled>Отправить</button><noscript><p>Для проверки формы включи JavaScript. Отправка заявок пока не подключена.</p></noscript><p class="form-status" role="status" aria-live="polite"></p></form></div>
+      <div class="signup-main"><h2>Записаться<br>на бета-версию</h2><form id="signup-form" method="post"><label class="sr-only" for="name">ФИО</label><input class="ym-disable-keys" id="name" name="name" autocomplete="name" placeholder="ФИО" required minlength="2" maxlength="200"><label class="sr-only" for="email">Почта</label><input class="ym-disable-keys" type="email" id="email" name="email" autocomplete="email" placeholder="Почта" required maxlength="320"><input type="hidden" name="website" value=""><div class="form-permissions"><label class="consent-check" for="personal-consent"><input type="checkbox" id="personal-consent" name="personal-consent" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a></span></label><a class="privacy-link" href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности ↗</a></div><button class="button signup-button" type="submit" disabled>Отправить</button><noscript><p>Для отправки заявки включи JavaScript или напиши на nata08s@yandex.ru.</p></noscript><p class="form-status" role="status" aria-live="polite"></p></form></div>
       <nav class="footer-nav" aria-label="Навигация внизу страницы"><a href="#about">О нас</a><a href="#how">Как это работает</a><a href="#details">Детали аренды</a><a href="#collections">Подборки</a><a href="#faq">Частые вопросы</a><a href="#signup">Заявка</a></nav>
       <div class="footer-hanger"><img loading="lazy" decoding="async" fetchpriority="low" src="bc6dd8ca126f6eb2.svg" alt="Вешалка"></div>
       <div class="footer-bottom"><span>Вешалка © 2026</span><a href="privacy.html">Политика конфиденциальности</a><a href="#home">Наверх ↑</a></div>
