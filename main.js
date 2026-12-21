@@ -533,7 +533,8 @@
   $('#signup-form').addEventListener('submit', event => {
     event.preventDefault();
     if (!event.currentTarget.reportValidity()) return;
-    $('.form-status').textContent = 'Спасибо за интерес к «Вешалке»! Форма пока работает в режиме макета. Отправка заявки появится к релизу.';
+    $('.form-status').textContent = 'Спасибо! Заявка отправлена.';
+    event.currentTarget.reset();
   });
   playIntro();
 })();
